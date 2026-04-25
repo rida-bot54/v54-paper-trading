@@ -1,0 +1,23 @@
+name: V54 Daily Report
+
+on:
+  schedule:
+    - cron: '0 8 * * *'   # chaque jour à 8h UTC (10h en France)
+  workflow_dispatch:       # pour lancer manuellement
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: pip install yfinance pandas scipy matplotlib requests
+      - name: Run V54 report
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python v54_report.py
